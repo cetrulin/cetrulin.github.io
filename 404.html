@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Page Not Found | Andrés L. Suárez-Cetrulo</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (_) {}
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="shell" style="padding: 5rem 1.5rem;">
+    <h1 style="font-family: var(--font-serif); font-weight: 500; margin: 0 0 0.75rem;">Page not found</h1>
+    <p style="color: var(--ink-secondary); max-width: 56ch; margin: 0 0 1.5rem;">
+      The requested address does not exist on this site. Return to the main research page to browse software repositories, ICOS continuum work, and publications.
+    </p>
+    <a class="pub-link" href="/">Return to cetrulin.github.io</a>
+  </main>
+</body>
+</html>

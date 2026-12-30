@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Andrés L. Suárez-Cetrulo | Machine Learning &amp; Data Streams Research</title>
+  <meta name="description" content="Academic research profile and open-source software of Dr. Andrés L. Suárez-Cetrulo, Data Science Architect and ML Researcher at CeADAR, University College Dublin. Continual learning, concept drift, data streams, and edge-cloud continuum AI.">
+  <link rel="canonical" href="https://cetrulin.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Andrés L. Suárez-Cetrulo | Machine Learning &amp; Data Streams Research">
+  <meta property="og:description" content="Open-source data stream algorithms (GroCH, RCARF, iGNGSVM, ProteuS), EU Horizon ICOS continuum AI, and publications.">
+  <meta property="og:url" content="https://cetrulin.github.io/">
+  <meta property="og:image" content="https://cetrulin.github.io/assets/avatar.jpg">
+  <script>
+    (function () {
+      var param = new URLSearchParams(window.location.search).get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (_) {}
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var pick = param === "dark" || param === "light" ? param : (saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light"));
+      document.documentElement.setAttribute("data-theme", pick);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Andrés L. Suárez-Cetrulo",
+    "alternateName": "Andres L. Suarez-Cetrulo",
+    "jobTitle": "Data Science Architect and Machine Learning Researcher",
+    "url": "https://cetrulin.github.io/",
+    "image": "https://cetrulin.github.io/assets/avatar.jpg",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "CeADAR, Ireland's Centre for Applied AI, University College Dublin",
+      "url": "https://www.ceadar.ie/"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidad Carlos III de Madrid"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0001-5266-5053",
+      "https://scholar.google.com/citations?user=vzQhxo0AAAAJ&hl=en",
+      "https://github.com/cetrulin",
+      "https://github.com/suarezcetrulo",
+      "https://www.linkedin.com/in/cetrulo/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand-name" href="#top">Andrés L. Suárez-Cetrulo</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#research">Research</a>
+        <a href="#software">Software</a>
+        <a href="#icos">ICOS</a>
+        <a href="#publications">Publications</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+        </svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="masthead" id="top">
+      <div class="shell masthead-grid">
+        <div>
+          <h1>Andrés L. Suárez-Cetrulo</h1>
+          <p class="affiliation-line">
+            <strong>Data Science Architect &amp; ML Researcher</strong> at CeADAR (Ireland's Centre for Applied AI), School of Computer Science, University College Dublin
+          </p>
+          <p class="lead-copy">
+            I design online machine learning algorithms that adapt to non-stationary data streams, detect and recover recurring regimes without catastrophic forgetting, and operate across resource-constrained cloud-to-edge systems.
+          </p>
+          <p class="secondary-copy">
+            My open-source research spans topological concept-history classifiers in MOA, CapyMOA, and River, semi-synthetic financial regime-switching benchmarks, and federated intelligence layers for European edge-cloud meta-operating systems.
+          </p>
+
+          <ul class="profile-links" aria-label="Academic and open-source profiles">
+            <li>
+              <a href="https://github.com/cetrulin" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                  <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>GitHub (@cetrulin)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/suarezcetrulo" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/>
+                </svg>
+                <span>CeADAR GitHub (@suarezcetrulo)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://scholar.google.com/citations?user=vzQhxo0AAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+                  <path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>
+                </svg>
+                <span>Google Scholar</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://orcid.org/0000-0001-5266-5053" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8.5 10.5v5.5M8.5 8v.01M11.8 16v-5.5h2.3a2.75 2.75 0 0 1 0 5.5h-2.3Z"/>
+                </svg>
+                <span>ORCID</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/cetrulo/" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3M12 11v5"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="masthead-aside" aria-label="Academic credentials and interactive stream diagram">
+          <div class="portrait-row">
+            <img class="portrait-img" src="assets/avatar.jpg" width="88" height="88" alt="Portrait of Andrés L. Suárez-Cetrulo">
+            <p class="credential-note">
+              <strong>PhD in Computer Science &amp; Technology</strong>
+              Universidad Carlos III de Madrid (2022). International Doctorate, Summa Cum Laude, and Extraordinary PhD Thesis Award.
+            </p>
+          </div>
+
+          <figure class="drift-figure">
+            <div class="drift-controls" role="group" aria-label="Inspect stream regime phase">
+              <button class="regime-btn" type="button" data-regime="initial" aria-pressed="true">Regime C1</button>
+              <button class="regime-btn" type="button" data-regime="abrupt" aria-pressed="false">Abrupt</button>
+              <button class="regime-btn" type="button" data-regime="gradual" aria-pressed="false">Gradual</button>
+              <button class="regime-btn" type="button" data-regime="recurrence" aria-pressed="false">Recurrence</button>
+            </div>
+            <div class="drift-canvas">
+              <svg class="drift-svg" viewBox="0 0 380 136" role="img" aria-label="Non-stationary data stream transitioning across regimes C1, C2, gradual mixture, and recurring C1 with Growing Neural Gas prototypes">
+                <line class="grid-line" x1="20" y1="44" x2="360" y2="44"/>
+                <line class="grid-line" x1="20" y1="90" x2="360" y2="90"/>
+                <rect id="drift-active-window" class="active-window" x="20" y="12" width="88" height="98" rx="3"/>
+                <line class="drift-marker" x1="108" y1="12" x2="108" y2="110"/>
+                <line class="drift-marker" x1="194" y1="12" x2="194" y2="110"/>
+                <line class="drift-marker" x1="272" y1="12" x2="272" y2="110"/>
+
+                <path class="trace-secondary" d="M20 50 C48 36, 78 54, 108 44 L108 90 C138 102, 168 80, 194 92 C222 84, 246 56, 272 46 C302 34, 332 54, 360 42"/>
+                <path class="trace-primary" d="M20 46 C42 32, 66 56, 86 40 C96 34, 102 44, 108 43 L112 93 C132 104, 154 78, 174 96 C184 100, 190 88, 194 90 C212 86, 230 66, 248 54 C258 47, 266 50, 272 45 C292 32, 314 56, 336 38 C346 33, 352 43, 360 41"/>
+
+                <line id="gng-e12" class="gng-edge" x1="48" y1="48" x2="74" y2="34"/>
+                <line id="gng-e23" class="gng-edge" x1="74" y1="34" x2="92" y2="54"/>
+                <line id="gng-e13" class="gng-edge" x1="48" y1="48" x2="92" y2="54"/>
+                <circle id="gng-n1" class="gng-node" cx="48" cy="48" r="4"/>
+                <circle id="gng-n2" class="gng-node" cx="74" cy="34" r="4"/>
+                <circle id="gng-n3" class="gng-node" cx="92" cy="54" r="4"/>
+
+                <text class="axis-label" x="26" y="128">C1</text>
+                <text class="axis-label" x="114" y="128">C2 abrupt</text>
+                <text class="axis-label" x="200" y="128">gradual</text>
+                <text class="axis-label" x="278" y="128">C1* reused</text>
+              </svg>
+            </div>
+            <figcaption class="drift-caption" id="drift-caption">
+              Regime C1: Growing Neural Gas (GNG) prototypes map the active distribution while the online learner trains incrementally.
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block" id="research">
+      <div class="shell">
+        <div class="section-header">
+          <h2>Research Focus</h2>
+        </div>
+        <div class="pillars-ledger">
+          <div class="pillar-item">
+            <h3>Recurring Concept Drift &amp; Stream Memory</h3>
+            <p>
+              Explicit concept-history architectures (GroCH, RCARF, EvolvingRCARF) that index historical distributions with Growing Neural Gas prototypes and reactivate archived learners when prior regimes return.
+            </p>
+          </div>
+          <div class="pillar-item">
+            <h3>Incremental &amp; High-Frequency Learning</h3>
+            <p>
+              Single-pass and micro-buffered stream classifiers (iGNGSVM, OI-SVM) alongside controllable ARMA-GARCH regime-switching generators (ProteuS) for financial and high-frequency data streams.
+            </p>
+          </div>
+          <div class="pillar-item">
+            <h3>Cloud-Edge Continuum &amp; Federated AI</h3>
+            <p>
+              Privacy-preserving federated learning, drift-aware monitoring, and resource-utilization forecasting deployed across distributed IoT-to-cloud meta-operating systems at CeADAR.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="software">
+      <div class="shell">
+        <div class="section-header">
+          <h2>Open-Source Research Software</h2>
+          <div class="filter-bar" role="group" aria-label="Filter repositories by ecosystem">
+            <button class="filter-btn" type="button" data-repo-filter data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-repo-filter data-filter="moa" aria-pressed="false">Java &amp; MOA</button>
+            <button class="filter-btn" type="button" data-repo-filter data-filter="python" aria-pressed="false">Python</button>
+            <button class="filter-btn" type="button" data-repo-filter data-filter="timeseries" aria-pressed="false">Time Series &amp; Finance</button>
+          </div>
+        </div>
+        <p class="section-intro">
+          Standalone research implementations maintained under <a href="https://github.com/cetrulin" rel="noopener noreferrer" target="_blank">@cetrulin</a>, with tagged reproducibility releases and automated parity test suites.
+        </p>
+
+        <div class="repo-list">
+          <article class="repo-row" data-ecosystem="moa python">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/cetrulin/groch-moa" rel="noopener noreferrer" target="_blank">cetrulin/groch-moa</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="code-tag">v3.2.0-capymoa</span>
+                <span class="meta-tag">Java &amp; Python</span>
+                <span class="meta-tag">Apache-2.0</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Reference implementation of GroCH (Growing Concept History) for MOA 2024.07 and CapyMOA, pairing online GNG topological memory with drift-triggered classifier archiving, alongside SLURM scripts for HPC parameter tuning.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/cetrulin/groch-moa" rel="noopener noreferrer" target="_blank">Repository</a>
+                <a href="https://github.com/cetrulin/groch-moa/releases" rel="noopener noreferrer" target="_blank">Releases</a>
+                <a href="https://doi.org/10.1016/j.neucom.2026.133506" rel="noopener noreferrer" target="_blank">Neurocomputing (2026)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row" data-ecosystem="python timeseries">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/cetrulin/regime-switching-series-generator" rel="noopener noreferrer" target="_blank">cetrulin/regime-switching-series-generator</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="code-tag">v1.1.0</span>
+                <span class="meta-tag">Python &amp; R (rugarch)</span>
+                <span class="meta-tag">Apache-2.0</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                ProteuS semi-synthetic financial time-series generator that fits ARMA-GARCH regime models and synthesizes non-stationary streams with parameterized abrupt, linear, and sigmoid concept drift transitions.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/cetrulin/regime-switching-series-generator" rel="noopener noreferrer" target="_blank">Repository</a>
+                <a href="https://github.com/cetrulin/regime-switching-series-generator/releases" rel="noopener noreferrer" target="_blank">Releases (v1.1.0 &amp; v1.0.0)</a>
+                <a href="https://arxiv.org/abs/2509.11844" rel="noopener noreferrer" target="_blank">arXiv:2509.11844</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row" data-ecosystem="moa timeseries">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/cetrulin/RCARF" rel="noopener noreferrer" target="_blank">cetrulin/RCARF</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="code-tag">v1.0.0</span>
+                <span class="meta-tag">Java (MOA)</span>
+                <span class="meta-tag">Apache-2.0</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Recurring Concepts Adaptive Random Forest (RCARF and EvolvingRCARF) for evolving data streams, extending Adaptive Random Forests with a shared repository of inactive trees and drift-replacement strategies across MOA 2017.06 and 2024.07.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/cetrulin/RCARF" rel="noopener noreferrer" target="_blank">Repository</a>
+                <a href="https://github.com/cetrulin/RCARF/releases/tag/v1.0.0" rel="noopener noreferrer" target="_blank">Release v1.0.0</a>
+                <a href="https://doi.org/10.3390/e21010025" rel="noopener noreferrer" target="_blank">Entropy (2019)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row" data-ecosystem="moa">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/cetrulin/Data-Streams-Online-Classification-WEKA-MOA-Algorithms" rel="noopener noreferrer" target="_blank">cetrulin/Data-Streams-Online-Classification-WEKA-MOA-Algorithms</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="code-tag">v1.0.0</span>
+                <span class="meta-tag">Java (MOA &amp; Weka)</span>
+                <span class="meta-tag">Apache-2.0</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Incremental Growing Neural Gas Support Vector Machines (iGNGSVM), Online Incremental SVM (OI-SVM), standalone GNG topology learning, and Wilson Editing filters for large-scale online classification in MOA and Weka.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/cetrulin/Data-Streams-Online-Classification-WEKA-MOA-Algorithms" rel="noopener noreferrer" target="_blank">Repository</a>
+                <a href="https://github.com/cetrulin/Data-Streams-Online-Classification-WEKA-MOA-Algorithms/releases/tag/v1.0.0" rel="noopener noreferrer" target="_blank">Release v1.0.0</a>
+                <a href="https://doi.org/10.1016/j.neucom.2016.12.093" rel="noopener noreferrer" target="_blank">Neurocomputing (2017)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row" data-ecosystem="python">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/cetrulin/icos-fl" rel="noopener noreferrer" target="_blank">cetrulin/icos-fl</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="meta-tag">Python &amp; Flower</span>
+                <span class="meta-tag">Federated Learning</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Modular Flower-based federated learning framework for privacy-preserving real-time LSTM forecasting of CPU, memory, and power metrics across distributed edge-cloud nodes.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/cetrulin/icos-fl" rel="noopener noreferrer" target="_blank">Repository</a>
+                <a href="#icos">ICOS Continuum Context</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row" data-ecosystem="python timeseries">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/cetrulin/Quant-Quote-Data-Preprocessing" rel="noopener noreferrer" target="_blank">cetrulin/Quant-Quote-Data-Preprocessing</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="meta-tag">Python</span>
+                <span class="meta-tag">Financial Streams</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Data preparation and technical-indicator feature engineering pipelines for high-frequency intraday financial time series under market regime changes.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/cetrulin/Quant-Quote-Data-Preprocessing" rel="noopener noreferrer" target="_blank">Repository</a>
+                <a href="https://hdl.handle.net/10016/35821" rel="noopener noreferrer" target="_blank">UC3M PhD Thesis</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead">Upstream Framework Contributions</h3>
+        <div class="upstream-table-wrap">
+          <table class="upstream-table">
+            <thead>
+              <tr>
+                <th scope="col">Framework</th>
+                <th scope="col">Contribution</th>
+                <th scope="col">Pull Request</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MOA</strong> (Massive Online Analysis)</td>
+                <td>Native Java implementation of <code>GroCH</code>, <code>GNG</code> stream clustering, and per-group Mahalanobis distance.</td>
+                <td class="mono-ref"><a href="https://github.com/Waikato/moa/pull/345" rel="noopener noreferrer" target="_blank">Waikato/moa#345</a></td>
+              </tr>
+              <tr>
+                <td><strong>CapyMOA</strong></td>
+                <td>Native Python <code>GroCH</code> classifier, drift and recurrence event telemetry, and cycle-free <code>GNG</code> topology serialization.</td>
+                <td class="mono-ref"><a href="https://github.com/adaptive-machine-learning/CapyMOA/pull/504" rel="noopener noreferrer" target="_blank">CapyMOA#504</a></td>
+              </tr>
+              <tr>
+                <td><strong>River</strong></td>
+                <td>Online dictionary-based <code>GroCHClassifier</code>, <code>GNG</code> clusterer, <code>RDDM</code> drift detector, and <code>mahalanobis_distance</code>.</td>
+                <td class="mono-ref"><a href="https://github.com/online-ml/river/pull/2118" rel="noopener noreferrer" target="_blank">online-ml/river#2118</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="icos">
+      <div class="shell">
+        <div class="section-header">
+          <h2>ICOS Meta-OS &amp; European Continuum Research</h2>
+        </div>
+
+        <div class="icos-panel">
+          <div class="icos-top">
+            <h3>
+              <a href="https://github.com/icos-project" rel="noopener noreferrer" target="_blank">github.com/icos-project</a>
+            </h3>
+            <span class="grant-ref">EU Horizon Europe Grant No. 101070177</span>
+          </div>
+          <p>
+            Within <a href="https://www.icos-project.eu/" rel="noopener noreferrer" target="_blank">ICOS (IoT to Cloud Operating System)</a>, I contributed with the CeADAR Ireland research team to the architecture and open-source implementation of the <strong>ICOS Intelligence Layer</strong>, coordinating predictive resource analytics, model drift detection, trustworthy AI monitoring, and federated learning across heterogeneous edge-cloud clusters.
+          </p>
+          <p class="account-note">
+            Institutional GitHub contributions at CeADAR / UCD are published under <a href="https://github.com/suarezcetrulo" rel="noopener noreferrer" target="_blank">@suarezcetrulo</a> within the <a href="https://github.com/icos-project" rel="noopener noreferrer" target="_blank">icos-project</a> organization, complementing my personal research repositories under <a href="https://github.com/cetrulin" rel="noopener noreferrer" target="_blank">@cetrulin</a>.
+          </p>
+        </div>
+
+        <div class="repo-list">
+          <article class="repo-row">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/icos-project/intelligence-module" rel="noopener noreferrer" target="_blank">icos-project/intelligence-module</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="meta-tag">Python API</span>
+                <span class="meta-tag">Apache-2.0</span>
+                <span class="meta-tag">CeADAR Ireland</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                ICOS Intelligence Layer Coordination API bridging meta-kernel telemetry and AI services: CPU/memory consumption forecasting, online model drift detection, explainability, model compression, and collaborative learning across PyTorch, XGBoost, ARIMA, and LSTM pipelines.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/icos-project/intelligence-module" rel="noopener noreferrer" target="_blank">Organization Repository</a>
+                <a href="https://doi.org/10.1109/ACCESS.2026.3665133" rel="noopener noreferrer" target="_blank">IEEE Access (2026)</a>
+                <a href="https://doi.org/10.1145/3721889.3721929" rel="noopener noreferrer" target="_blank">ACM MECC '25</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/icos-project/icos-fl" rel="noopener noreferrer" target="_blank">icos-project/icos-fl</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="meta-tag">Python &amp; Flower</span>
+                <span class="meta-tag">dataClay &amp; Docker</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Distributed federated learning service for ICOS nodes, training multi-horizon LSTM resource predictors on local telemetry streams integrated with dataClay distributed storage without centralizing sensitive operational data.
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/icos-project/icos-fl" rel="noopener noreferrer" target="_blank">Organization Repository</a>
+                <a href="https://www.icos-project.eu/" rel="noopener noreferrer" target="_blank">ICOS Project Portal</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-row">
+            <div class="repo-meta-col">
+              <h3 class="repo-title">
+                <a href="https://github.com/suarezcetrulo/AML4CPU" rel="noopener noreferrer" target="_blank">AML4CPU</a>
+              </h3>
+              <div class="tag-cluster">
+                <span class="meta-tag">Python</span>
+                <span class="meta-tag">Edge Stream ML</span>
+              </div>
+            </div>
+            <div class="repo-body-col">
+              <p>
+                Comparative study and implementation of adaptive online machine learning methods for real-time CPU utilization prediction in resource-constrained edge environments (contributed via <a href="https://github.com/sebasmos/AML4CPU" rel="noopener noreferrer" target="_blank">sebasmos/AML4CPU</a> as <span class="mono-ref">@suarezcetrulo</span>).
+              </p>
+              <div class="repo-links">
+                <a href="https://github.com/sebasmos/AML4CPU" rel="noopener noreferrer" target="_blank">Upstream Repository</a>
+                <a href="https://github.com/suarezcetrulo/AML4CPU" rel="noopener noreferrer" target="_blank">@suarezcetrulo Fork</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="publications">
+      <div class="shell">
+        <div class="section-header">
+          <h2>Selected Publications</h2>
+          <div class="filter-bar" role="group" aria-label="Filter publications by research area">
+            <button class="filter-btn" type="button" data-pub-filter data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-pub-filter data-filter="drift" aria-pressed="false">Concept Drift &amp; Streams</button>
+            <button class="filter-btn" type="button" data-pub-filter data-filter="continuum" aria-pressed="false">Cloud-Edge &amp; Federated AI</button>
+            <button class="filter-btn" type="button" data-pub-filter data-filter="finance" aria-pressed="false">Financial Time Series</button>
+          </div>
+        </div>
+        <p class="section-intro">
+          Peer-reviewed journal articles, conference proceedings, preprints, and doctoral dissertation. Full citation metrics are maintained on <a href="https://scholar.google.com/citations?user=vzQhxo0AAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5266-5053" rel="noopener noreferrer" target="_blank">ORCID</a>.
+        </p>
+
+        <ol class="pub-list">
+          <li class="pub-item" data-topic="drift finance">
+            <div class="pub-year">2026</div>
+            <div>
+              <h3 class="pub-title">A growing concept history of recurring classifiers for high-frequency data streams</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, Alejandro Cervantes, David Quintana</p>
+              <p class="pub-venue"><em>Neurocomputing</em>, Vol. 684, 133506</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.1016/j.neucom.2026.133506" rel="noopener noreferrer" target="_blank">DOI</a>
+                <a class="pub-link" href="https://github.com/cetrulin/groch-moa" rel="noopener noreferrer" target="_blank">Code (groch-moa)</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-groch2026">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-groch2026" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-groch2026">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-groch2026">@article{suarezcetrulo2026groch,
+  title   = {A growing concept history of recurring classifiers for high-frequency data streams},
+  author  = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Cervantes, Alejandro and Quintana, David},
+  journal = {Neurocomputing},
+  volume  = {684},
+  pages   = {133506},
+  year    = {2026},
+  doi     = {10.1016/j.neucom.2026.133506}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="continuum drift">
+            <div class="pub-year">2026</div>
+            <div>
+              <h3 class="pub-title">An Open-Source AI-as-a-Service Framework for Federated, Efficient, and Drift-Robust Learning in the Continuum Edge-Cloud</h3>
+              <p class="pub-authors">Sebastián Andrés Cajas Ordóñez, Jaydeep Samanta, <strong>Andrés L. Suárez-Cetrulo</strong>, Romila Ghosh, Anastasios E. Giannopoulos, Alex Barceló, Ricardo Simón Carbajo</p>
+              <p class="pub-venue"><em>IEEE Access</em>, Vol. 14, pp. 26265-26277</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.1109/ACCESS.2026.3665133" rel="noopener noreferrer" target="_blank">DOI</a>
+                <a class="pub-link" href="https://github.com/icos-project/intelligence-module" rel="noopener noreferrer" target="_blank">Code (ICOS Intelligence)</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-ieee2026">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-ieee2026" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-ieee2026">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-ieee2026">@article{cajasordonez2026icos,
+  title   = {An Open-Source AI-as-a-Service Framework for Federated, Efficient, and Drift-Robust Learning in the Continuum Edge--Cloud},
+  author  = {Cajas Ord{\'o}{\~n}ez, Sebasti{\'a}n Andr{\'e}s and Samanta, Jaydeep and Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Ghosh, Romila and Giannopoulos, Anastasios E. and Barcel{\'o}, Alex and Sim{\'o}n Carbajo, Ricardo},
+  journal = {IEEE Access},
+  volume  = {14},
+  pages   = {26265--26277},
+  year    = {2026},
+  doi     = {10.1109/ACCESS.2026.3665133}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="continuum drift">
+            <div class="pub-year">2026</div>
+            <div>
+              <h3 class="pub-title">The Role of Continual Learning in the Cloud-Edge Continuum: A Review on Efficiency and Trustworthiness</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, Rajnish Rakholia, Miguel Aspis, Jaydeep Samanta, Cristian Bosch, Ricardo Simón Carbajo</p>
+              <p class="pub-venue"><em>Integrative Journal of Conference Proceedings</em>, Vol. 4(3), pp. 1-10</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.31031/ICP.2026.04.000586" rel="noopener noreferrer" target="_blank">DOI</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-icp2026">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-icp2026" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-icp2026">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-icp2026">@article{suarezcetrulo2026continual,
+  title   = {The Role of Continual Learning in the Cloud-Edge Continuum: A Review on Efficiency and Trustworthiness},
+  author  = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Rakholia, Rajnish and Aspis, Miguel and Samanta, Jaydeep and Bosch, Cristian and Sim{\'o}n Carbajo, Ricardo},
+  journal = {Integrative Journal of Conference Proceedings},
+  volume  = {4},
+  number  = {3},
+  pages   = {1--10},
+  year    = {2026},
+  doi     = {10.31031/ICP.2026.04.000586}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift finance">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3 class="pub-title">ProteuS: A Generative Approach for Simulating Concept Drift in Financial Markets</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, Alejandro Cervantes, David Quintana</p>
+              <p class="pub-venue"><em>arXiv preprint</em>, arXiv:2509.11844</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://arxiv.org/abs/2509.11844" rel="noopener noreferrer" target="_blank">arXiv</a>
+                <a class="pub-link" href="https://github.com/cetrulin/regime-switching-series-generator" rel="noopener noreferrer" target="_blank">Code (ProteuS)</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-proteus2025">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-proteus2025" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-proteus2025">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-proteus2025">@article{suarezcetrulo2025proteus,
+  title         = {{ProteuS}: A Generative Approach for Simulating Concept Drift in Financial Markets},
+  author        = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Cervantes, Alejandro and Quintana, David},
+  journal       = {arXiv preprint arXiv:2509.11844},
+  archivePrefix = {arXiv},
+  eprint        = {2509.11844},
+  year          = {2025},
+  doi           = {10.48550/arXiv.2509.11844}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3 class="pub-title">DriftMoE: A Mixture of Experts Approach to Handle Concept Drifts</h3>
+              <p class="pub-authors">Miguel Aspis, Sebastián A. Cajas Ordóñez, <strong>Andrés L. Suárez-Cetrulo</strong>, Ricardo Simón Carbajo</p>
+              <p class="pub-venue"><em>arXiv preprint</em>, arXiv:2507.18464</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://arxiv.org/abs/2507.18464" rel="noopener noreferrer" target="_blank">arXiv</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-driftmoe2025">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-driftmoe2025" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-driftmoe2025">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-driftmoe2025">@article{aspis2025driftmoe,
+  title         = {{DriftMoE}: A Mixture of Experts Approach to Handle Concept Drifts},
+  author        = {Aspis, Miguel and Cajas Ord{\'o}{\~n}ez, Sebasti{\'a}n A. and Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Sim{\'o}n Carbajo, Ricardo},
+  journal       = {arXiv preprint arXiv:2507.18464},
+  archivePrefix = {arXiv},
+  eprint        = {2507.18464},
+  year          = {2025},
+  doi           = {10.48550/arXiv.2507.18464}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="continuum">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3 class="pub-title">ICOS: An Intelligent MetaOS for the Continuum</h3>
+              <p class="pub-authors">Jordi Garcia, Xavi Masip-Bruin, Anastasios Giannopoulos, Panagiotis Trakadas, Sebastián A. Cajas Ordóñez, Jaydeep Samanta, <strong>Andrés L. Suárez-Cetrulo</strong>, Ricardo Simón Carbajo, Marc Michalke, Admela Jukan, Artur Jaworski, Marcin Kotliński, Gabriele Giammatteo, Francesco D'Andria</p>
+              <p class="pub-venue"><em>Proceedings of the 2nd International Workshop on MetaOS for the Cloud-Edge-IoT Continuum (MECC '25)</em>, ACM, pp. 53-59</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.1145/3721889.3721929" rel="noopener noreferrer" target="_blank">DOI</a>
+                <a class="pub-link" href="https://github.com/icos-project" rel="noopener noreferrer" target="_blank">ICOS GitHub</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-icos2025">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-icos2025" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-icos2025">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-icos2025">@inproceedings{garcia2025icos,
+  title     = {{ICOS An Intelligent MetaOS for the Continuum}},
+  author    = {Garcia, Jordi and Masip-Bruin, Xavi and Giannopoulos, Anastasios and Trakadas, Panagiotis and Cajas Ordo{\~n}ez, Sebasti{\'a}n A. and Samanta, Jaydeep and Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Sim{\'o}n Carbajo, Ricardo and Michalke, Marc and Jukan, Admela and Jaworski, Artur and Kotli{\'n}ski, Marcin and Giammatteo, Gabriele and D'Andria, Francesco},
+  booktitle = {Proceedings of the 2nd International Workshop on MetaOS for the Cloud-Edge-IoT Continuum},
+  series    = {MECC '25},
+  pages     = {53--59},
+  year      = {2025},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3721889.3721929}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="finance drift">
+            <div class="pub-year">2024</div>
+            <div>
+              <h3 class="pub-title">Machine Learning for Financial Prediction Under Regime Change Using Technical Analysis: A Systematic Review</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, David Quintana, Alejandro Cervantes</p>
+              <p class="pub-venue"><em>International Journal of Interactive Multimedia and Artificial Intelligence (IJIMAI)</em>, Vol. 9(1), pp. 137-148</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.9781/ijimai.2023.06.003" rel="noopener noreferrer" target="_blank">DOI</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-ijimai2024">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-ijimai2024" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-ijimai2024">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-ijimai2024">@article{suarezcetrulo2024financial,
+  title   = {Machine Learning for Financial Prediction Under Regime Change Using Technical Analysis: A Systematic Review},
+  author  = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Quintana, David and Cervantes, Alejandro},
+  journal = {International Journal of Interactive Multimedia and Artificial Intelligence},
+  volume  = {9},
+  number  = {1},
+  pages   = {137--148},
+  year    = {2024},
+  doi     = {10.9781/ijimai.2023.06.003}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift">
+            <div class="pub-year">2023</div>
+            <div>
+              <h3 class="pub-title">A survey on machine learning for recurring concept drifting data streams</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, David Quintana, Alejandro Cervantes</p>
+              <p class="pub-venue"><em>Expert Systems with Applications</em>, Vol. 213, 118934</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.1016/j.eswa.2022.118934" rel="noopener noreferrer" target="_blank">DOI</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-eswa2023">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-eswa2023" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-eswa2023">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-eswa2023">@article{suarezcetrulo2023survey,
+  title   = {A survey on machine learning for recurring concept drifting data streams},
+  author  = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Quintana, David and Cervantes, Alejandro},
+  journal = {Expert Systems with Applications},
+  volume  = {213},
+  pages   = {118934},
+  year    = {2023},
+  doi     = {10.1016/j.eswa.2022.118934}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift finance">
+            <div class="pub-year">2022</div>
+            <div>
+              <h3 class="pub-title">Adaptive Algorithms For Classification On High-Frequency Data Streams: Application To Finance</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong></p>
+              <p class="pub-venue"><em>PhD Thesis</em>, Universidad Carlos III de Madrid (Summa Cum Laude, International Doctorate, Extraordinary PhD Thesis Award)</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://hdl.handle.net/10016/35821" rel="noopener noreferrer" target="_blank">UC3M Handle</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-phd2022">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-phd2022" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-phd2022">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-phd2022">@phdthesis{suarezcetrulo2022thesis,
+  title  = {Adaptive Algorithms For Classification On High-Frequency Data Streams: Application To Finance},
+  author = {Su{\'a}rez-Cetrulo, Andr{\'e}s L.},
+  school = {Universidad Carlos III de Madrid},
+  year   = {2022},
+  url    = {https://hdl.handle.net/10016/35821}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift">
+            <div class="pub-year">2022</div>
+            <div>
+              <h3 class="pub-title">Modelling the COVID-19 Virus Evolution With Incremental Machine Learning</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, Ankit Kumar, Luis Miralles-Pechuán</p>
+              <p class="pub-venue"><em>29th Irish Conference on Artificial Intelligence and Cognitive Science (AICS 2021)</em>, CEUR-WS Vol. 3105</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://ceur-ws.org/Vol-3105/" rel="noopener noreferrer" target="_blank">Proceedings</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-aics2022">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-aics2022" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-aics2022">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-aics2022">@inproceedings{suarezcetrulo2022aics,
+  title        = {Modelling the {COVID-19} Virus Evolution With Incremental Machine Learning},
+  author       = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Kumar, Ankit and Miralles-Pechu{\'a}n, Luis},
+  booktitle    = {Proceedings of the 29th Irish Conference on Artificial Intelligence and Cognitive Science (AICS 2021)},
+  series       = {CEUR Workshop Proceedings},
+  volume       = {3105},
+  year         = {2022},
+  organization = {CEUR-WS.org}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="finance">
+            <div class="pub-year">2020</div>
+            <div>
+              <h3 class="pub-title">Convolution on neural networks for high-frequency trend prediction of cryptocurrency exchange rates using technical indicators</h3>
+              <p class="pub-authors">Saúl Alonso-Monsalve, <strong>Andrés L. Suárez-Cetrulo</strong>, Alejandro Cervantes, David Quintana</p>
+              <p class="pub-venue"><em>Expert Systems with Applications</em>, Vol. 149, 113250</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.1016/j.eswa.2020.113250" rel="noopener noreferrer" target="_blank">DOI</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-eswa2020">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-eswa2020" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-eswa2020">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-eswa2020">@article{alonsomonsalve2020cnn,
+  title   = {Convolution on neural networks for high-frequency trend prediction of cryptocurrency exchange rates using technical indicators},
+  author  = {Alonso-Monsalve, Sa{\'u}l and Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Cervantes, Alejandro and Quintana, David},
+  journal = {Expert Systems with Applications},
+  volume  = {149},
+  pages   = {113250},
+  year    = {2020},
+  doi     = {10.1016/j.eswa.2020.113250}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift finance">
+            <div class="pub-year">2019</div>
+            <div>
+              <h3 class="pub-title">Incremental Market Behavior Classification in Presence of Recurring Concepts</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, Alejandro Cervantes, David Quintana</p>
+              <p class="pub-venue"><em>Entropy</em>, Vol. 21(1), 25</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.3390/e21010025" rel="noopener noreferrer" target="_blank">DOI</a>
+                <a class="pub-link" href="https://github.com/cetrulin/RCARF" rel="noopener noreferrer" target="_blank">Code (RCARF)</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-rcarf2019">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-rcarf2019" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-rcarf2019">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-rcarf2019">@article{suarezcetrulo2019rcarf,
+  title   = {Incremental Market Behavior Classification in Presence of Recurring Concepts},
+  author  = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Cervantes, Alejandro and Quintana, David},
+  journal = {Entropy},
+  volume  = {21},
+  number  = {1},
+  pages   = {25},
+  year    = {2019},
+  doi     = {10.3390/e21010025}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="drift">
+            <div class="pub-year">2017</div>
+            <div>
+              <h3 class="pub-title">An online classification algorithm for large scale data streams: iGNGSVM</h3>
+              <p class="pub-authors"><strong>Andrés L. Suárez-Cetrulo</strong>, Alejandro Cervantes</p>
+              <p class="pub-venue"><em>Neurocomputing</em>, Vol. 262, pp. 67-76</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://doi.org/10.1016/j.neucom.2016.12.093" rel="noopener noreferrer" target="_blank">DOI</a>
+                <a class="pub-link" href="https://github.com/cetrulin/Data-Streams-Online-Classification-WEKA-MOA-Algorithms" rel="noopener noreferrer" target="_blank">Code (iGNGSVM)</a>
+                <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-igngsvm2017">BibTeX</button>
+              </div>
+              <div class="bib-drawer" id="bib-igngsvm2017" hidden>
+                <div class="bib-drawer-bar">
+                  <span class="bib-label">BibTeX</span>
+                  <button class="bib-copy" type="button" data-copy-target="pre-igngsvm2017">Copy BibTeX</button>
+                </div>
+                <pre class="bib-pre" id="pre-igngsvm2017">@article{suarezcetrulo2017igngsvm,
+  title   = {An online classification algorithm for large scale data streams: {iGNGSVM}},
+  author  = {Su{\'a}rez-Cetrulo, Andr{\'e}s L. and Cervantes, Alejandro},
+  journal = {Neurocomputing},
+  volume  = {262},
+  pages   = {67--76},
+  year    = {2017},
+  doi     = {10.1016/j.neucom.2016.12.093}
+}</pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>Andrés L. Suárez-Cetrulo. Dublin, Ireland.</p>
+      <p>
+        <a href="https://github.com/cetrulin" rel="noopener noreferrer" target="_blank">@cetrulin</a>
+        &middot;
+        <a href="https://github.com/suarezcetrulo" rel="noopener noreferrer" target="_blank">@suarezcetrulo</a>
+        &middot;
+        <a href="https://orcid.org/0000-0001-5266-5053" rel="noopener noreferrer" target="_blank">ORCID 0000-0001-5266-5053</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
