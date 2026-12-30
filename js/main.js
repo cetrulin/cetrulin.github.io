@@ -41,7 +41,7 @@
         { cx: 92, cy: 54 }
       ],
       caption:
-        "Regime C1: Growing Neural Gas (GNG) prototypes map the active distribution while the online learner trains incrementally."
+        "Phase 1 (Stable Regime C1): Incoming observations follow an initial data distribution. An online model updates sample by sample while topological prototypes track the active region of the feature space."
     },
     abrupt: {
       windowX: 108,
@@ -52,7 +52,7 @@
         { cx: 178, cy: 100 }
       ],
       caption:
-        "Abrupt drift to Regime C2: the drift detector flags distribution shift, archives C1 into Concept History, and spawns a fresh model."
+        "Phase 2 (Abrupt Drift to C2): A sudden shock shifts the data-generating process. Drift monitors flag the rise in error, archive the C1 model with its prototype summary into concept history, and train a fresh learner on C2."
     },
     gradual: {
       windowX: 194,
@@ -63,18 +63,18 @@
         { cx: 256, cy: 48 }
       ],
       caption:
-        "Gradual transition (modeled in ProteuS via sigmoid or linear ARMA-GARCH mixtures): competing regimes overlap before stabilizing."
+        "Phase 3 (Gradual Drift): Two operating regimes overlap across a transition window, with observations from the incoming distribution progressively replacing the previous one."
     },
     recurrence: {
       windowX: 272,
-      windowW: 84,
+      windowW: 88,
       nodes: [
         { cx: 294, cy: 48 },
         { cx: 318, cy: 35 },
         { cx: 340, cy: 54 }
       ],
       caption:
-        "Recurrence of C1: topological similarity matches stored prototypes in GroCH and RCARF, restoring the archived classifier without cold-start loss."
+        "Phase 4 (Recurring Regime C1*): When a prior regime returns, prototype matching recognizes the stored C1 distribution and restores its archived classifier directly instead of retraining from scratch."
     }
   };
 
@@ -139,32 +139,27 @@
     });
   });
 
-  // Reusable filter controller for Software & Publications
-  function bindFilterGroup(buttonSelector, itemSelector, attrName) {
-    var buttons = document.querySelectorAll(buttonSelector);
-    var items = document.querySelectorAll(itemSelector);
+  // Repository ecosystem filter
+  var repoButtons = document.querySelectorAll("[data-repo-filter]");
+  var repoItems = document.querySelectorAll("#software .repo-row");
 
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = btn.getAttribute("data-filter");
-        buttons.forEach(function (b) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
+  repoButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-filter");
+      repoButtons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
 
-        items.forEach(function (item) {
-          if (target === "all") {
-            item.hidden = false;
-            return;
-          }
-          var tags = (item.getAttribute(attrName) || "").split(" ");
-          item.hidden = tags.indexOf(target) === -1;
-        });
+      repoItems.forEach(function (item) {
+        if (target === "all") {
+          item.hidden = false;
+          return;
+        }
+        var tags = (item.getAttribute("data-ecosystem") || "").split(" ");
+        item.hidden = tags.indexOf(target) === -1;
       });
     });
-  }
-
-  bindFilterGroup("[data-repo-filter]", ".repo-row", "data-ecosystem");
-  bindFilterGroup("[data-pub-filter]", ".pub-item", "data-topic");
+  });
 
   // BibTeX disclosure & clipboard copy
   document.querySelectorAll(".bib-toggle").forEach(function (btn) {

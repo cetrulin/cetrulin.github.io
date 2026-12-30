@@ -131,12 +131,14 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   text-wrap: balance;
 }
 
 p,
-figcaption {
+figcaption,
+li {
   text-wrap: pretty;
 }
 
@@ -278,15 +280,15 @@ a:hover {
   display: block;
 }
 
-/* Masthead / Hero */
+/* Masthead */
 .masthead {
-  padding: 3.75rem 0 3rem;
+  padding: 3.65rem 0 3rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .masthead-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
   gap: 3rem;
   align-items: start;
 }
@@ -298,14 +300,14 @@ a:hover {
   line-height: 1.12;
   letter-spacing: -0.025em;
   margin: 0 0 0.65rem;
-  text-wrap: balance;
 }
 
 .affiliation-line {
   margin: 0 0 1.25rem;
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   color: var(--ink-secondary);
-  line-height: 1.5;
+  line-height: 1.52;
+  max-width: 56ch;
 }
 
 .affiliation-line strong {
@@ -315,24 +317,24 @@ a:hover {
 
 .lead-copy {
   font-family: var(--font-serif);
-  font-size: 1.16rem;
+  font-size: 1.15rem;
   line-height: 1.66;
   color: var(--ink-primary);
-  max-width: 56ch;
+  max-width: 55ch;
   margin: 0 0 1rem;
 }
 
 .secondary-copy {
-  font-size: 0.97rem;
+  font-size: 0.96rem;
   color: var(--ink-secondary);
-  max-width: 58ch;
-  margin: 0 0 1.6rem;
+  max-width: 57ch;
+  margin: 0 0 1.55rem;
 }
 
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.52rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -341,14 +343,14 @@ a:hover {
 .profile-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.44rem 0.78rem;
+  gap: 0.44rem;
+  padding: 0.42rem 0.74rem;
   background: var(--bg-surface);
   border: 1px solid var(--rule);
   border-radius: 5px;
   color: var(--ink-primary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 500;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
@@ -376,12 +378,12 @@ a:hover {
 .portrait-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.05rem;
 }
 
 .portrait-img {
-  width: 88px;
-  height: 88px;
+  width: 92px;
+  height: 92px;
   border-radius: 6px;
   object-fit: cover;
   border: 1px solid var(--rule);
@@ -391,8 +393,8 @@ a:hover {
 
 .credential-note {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.48;
+  font-size: 0.87rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -400,7 +402,7 @@ a:hover {
   display: block;
   color: var(--ink-primary);
   font-weight: 600;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.16rem;
 }
 
 .drift-figure {
@@ -409,11 +411,18 @@ a:hover {
   border-top: 1px solid var(--rule);
 }
 
+.drift-context {
+  margin: 0 0 0.72rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
 .drift-controls {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.35rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
 .regime-btn {
@@ -507,13 +516,19 @@ a:hover {
 }
 
 .drift-caption {
-  margin: 0.65rem 0 0;
+  margin: 0.65rem 0 0.45rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.webinar-note {
+  margin: 0;
   font-size: 0.82rem;
-  line-height: 1.48;
   color: var(--ink-secondary);
 }
 
-/* Research Pillars Table */
+/* Research Focus (2-column merged ledger) */
 .section-block {
   padding: 3.25rem 0;
   border-bottom: 1px solid var(--rule);
@@ -538,41 +553,43 @@ a:hover {
 }
 
 .section-intro {
-  margin: -0.6rem 0 1.75rem;
+  margin: -0.55rem 0 1.75rem;
   color: var(--ink-secondary);
   max-width: 58ch;
-  font-size: 0.98rem;
+  font-size: 0.97rem;
 }
 
 .pillars-ledger {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
 .pillar-item {
-  padding: 1.35rem 1.4rem 1.35rem 0;
+  padding: 1.4rem 1.75rem 1.4rem 0;
 }
 
 .pillar-item + .pillar-item {
-  padding-left: 1.4rem;
+  padding-left: 1.75rem;
+  padding-right: 0;
   border-left: 1px solid var(--rule);
 }
 
 .pillar-item h3 {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.22rem;
   font-weight: 500;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
   color: var(--ink-primary);
 }
 
 .pillar-item p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--ink-secondary);
-  line-height: 1.56;
+  line-height: 1.58;
+  max-width: 52ch;
 }
 
 /* Filter Controls */
@@ -606,16 +623,16 @@ a:hover {
   border-color: var(--accent);
 }
 
-/* Software Ledger */
+/* Software & Project Ledger */
 .repo-list {
   border-top: 1px solid var(--rule);
 }
 
 .repo-row {
   display: grid;
-  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.75fr);
+  grid-template-columns: minmax(230px, 0.9fr) minmax(0, 1.7fr);
   gap: 1.75rem;
-  padding: 1.45rem 0;
+  padding: 1.4rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -631,7 +648,7 @@ a:hover {
 
 .repo-title {
   font-family: var(--font-sans);
-  font-size: 1.03rem;
+  font-size: 1.02rem;
   font-weight: 600;
   margin: 0;
   line-height: 1.35;
@@ -677,7 +694,7 @@ a:hover {
 }
 
 .repo-body-col p {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.68rem;
   color: var(--ink-secondary);
   font-size: 0.95rem;
   max-width: 56ch;
@@ -686,17 +703,22 @@ a:hover {
 .repo-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.95rem;
   font-size: 0.87rem;
   font-weight: 500;
 }
 
-/* Upstream Contributions Table */
+/* Subheadings & Upstream Table */
 .subhead {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.32rem;
   font-weight: 500;
-  margin: 2.35rem 0 0.9rem;
+  margin: 2.35rem 0 0.85rem;
+  color: var(--ink-primary);
+}
+
+.subhead-first {
+  margin-top: 0.4rem;
 }
 
 .upstream-table-wrap {
@@ -741,59 +763,35 @@ a:hover {
   white-space: nowrap;
 }
 
-/* ICOS & EU Continuum Section */
-.icos-panel {
+/* Account Note Banner */
+.account-banner {
   background: var(--bg-surface);
   border: 1px solid var(--rule);
   border-radius: 6px;
-  padding: 1.65rem 1.75rem;
-  margin-bottom: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.75rem;
 }
 
-.icos-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.icos-top h3 {
-  font-family: var(--font-serif);
-  font-size: 1.32rem;
-  font-weight: 500;
+.account-banner p {
   margin: 0;
-}
-
-.grant-ref {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--ink-secondary);
-  background: var(--bg-elevated);
-  border: 1px solid var(--rule);
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.icos-panel p {
-  margin: 0 0 0.85rem;
+  font-size: 0.93rem;
   color: var(--ink-secondary);
   max-width: 58ch;
-  font-size: 0.96rem;
 }
 
-.account-note {
-  margin: 0;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.89rem;
-  color: var(--ink-secondary);
-  max-width: 60ch;
+/* Grouped Publications Bibliography */
+.pub-group + .pub-group {
+  margin-top: 2.4rem;
 }
 
-/* Publications Bibliography */
+.pub-group-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  margin: 0 0 0.75rem;
+  color: var(--ink-primary);
+}
+
 .pub-list {
   list-style: none;
   margin: 0;
@@ -805,12 +803,8 @@ a:hover {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   gap: 1.25rem;
-  padding: 1.35rem 0;
+  padding: 1.3rem 0;
   border-bottom: 1px solid var(--rule);
-}
-
-.pub-item[hidden] {
-  display: none;
 }
 
 .pub-year {
@@ -824,19 +818,19 @@ a:hover {
 
 .pub-title {
   font-family: var(--font-serif);
-  font-size: 1.14rem;
+  font-size: 1.13rem;
   font-weight: 500;
   line-height: 1.36;
-  margin: 0 0 0.32rem;
+  margin: 0 0 0.3rem;
   color: var(--ink-primary);
-  max-width: 60ch;
+  max-width: 58ch;
 }
 
 .pub-authors {
-  margin: 0 0 0.28rem;
+  margin: 0 0 0.26rem;
   font-size: 0.91rem;
   color: var(--ink-secondary);
-  max-width: 58ch;
+  max-width: 56ch;
 }
 
 .pub-authors strong {
@@ -845,11 +839,11 @@ a:hover {
 }
 
 .pub-venue {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.62rem;
   font-size: 0.89rem;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
-  max-width: 58ch;
+  max-width: 56ch;
 }
 
 .pub-venue em {
@@ -861,7 +855,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .pub-link,
@@ -1003,9 +997,5 @@ a:hover {
   .pub-item {
     grid-template-columns: 1fr;
     gap: 0.25rem;
-  }
-
-  .icos-panel {
-    padding: 1.25rem;
   }
 }
