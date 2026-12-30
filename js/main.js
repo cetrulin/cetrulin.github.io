@@ -160,31 +160,4 @@
       });
     });
   });
-
-  // BibTeX disclosure & clipboard copy
-  document.querySelectorAll(".bib-toggle").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var targetId = btn.getAttribute("aria-controls");
-      var drawer = targetId ? document.getElementById(targetId) : null;
-      if (!drawer) return;
-      var expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-      drawer.hidden = expanded;
-    });
-  });
-
-  document.querySelectorAll(".bib-copy").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var sourceId = btn.getAttribute("data-copy-target");
-      var pre = sourceId ? document.getElementById(sourceId) : null;
-      if (!pre || !navigator.clipboard) return;
-      navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
-        var original = btn.textContent;
-        btn.textContent = "Copied BibTeX";
-        setTimeout(function () {
-          btn.textContent = original;
-        }, 1800);
-      });
-    });
-  });
 })();

@@ -747,13 +747,13 @@ a:hover {
 
 .upstream-table-wrap {
   overflow-x: auto;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
 }
 
 .upstream-table {
   width: 100%;
   border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
   font-size: 0.91rem;
   text-align: left;
 }
@@ -882,9 +882,7 @@ a:hover {
   gap: 0.55rem;
 }
 
-.pub-link,
-.bib-toggle,
-.bib-copy {
+.pub-link {
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
@@ -901,47 +899,10 @@ a:hover {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pub-link:hover,
-.bib-toggle:hover,
-.bib-copy:hover {
+.pub-link:hover {
   border-color: var(--accent);
   background: var(--accent-subtle);
   color: var(--ink-primary);
-}
-
-.bib-drawer {
-  margin-top: 0.75rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  padding: 0.75rem 0.9rem;
-}
-
-.bib-drawer[hidden] {
-  display: none;
-}
-
-.bib-drawer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.45rem;
-}
-
-.bib-label {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-}
-
-.bib-pre {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.52;
-  color: var(--ink-primary);
-  overflow-x: auto;
-  white-space: pre;
 }
 
 /* Footer */
