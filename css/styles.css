@@ -634,7 +634,7 @@ a:hover {
 .section-intro {
   margin: -0.55rem 0 1.75rem;
   color: var(--ink-secondary);
-  max-width: 62ch;
+  max-width: 68ch;
   font-size: 0.96rem;
 }
 
@@ -786,7 +786,7 @@ a:hover {
   margin: 0 0 0.68rem;
   color: var(--ink-secondary);
   font-size: 0.95rem;
-  max-width: 56ch;
+  max-width: 65ch;
 }
 
 .repo-links {
@@ -875,9 +875,10 @@ a:hover {
 
 .pub-item {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 1.25rem;
-  padding: 1.3rem 0;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: start;
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -890,6 +891,10 @@ a:hover {
   padding-top: 0.14rem;
 }
 
+.pub-body {
+  max-width: 43rem;
+}
+
 .pub-title {
   font-family: var(--font-serif);
   font-size: 1.13rem;
@@ -897,14 +902,13 @@ a:hover {
   line-height: 1.36;
   margin: 0 0 0.3rem;
   color: var(--ink-primary);
-  max-width: 58ch;
+  text-wrap: pretty;
 }
 
 .pub-authors {
-  margin: 0 0 0.26rem;
+  margin: 0 0 0.24rem;
   font-size: 0.91rem;
   color: var(--ink-secondary);
-  max-width: 56ch;
 }
 
 .pub-authors strong {
@@ -913,11 +917,10 @@ a:hover {
 }
 
 .pub-venue {
-  margin: 0 0 0.62rem;
+  margin: 0;
   font-size: 0.89rem;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
-  max-width: 56ch;
 }
 
 .pub-venue em {
@@ -928,8 +931,12 @@ a:hover {
 .pub-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: baseline;
-  gap: 0.95rem;
+  gap: 0.35rem 0.95rem;
+  padding-top: 0.16rem;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .pub-link {
@@ -992,6 +999,19 @@ a:hover {
   .repo-row {
     grid-template-columns: 1fr;
     gap: 0.65rem;
+  }
+
+  .pub-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    row-gap: 0.55rem;
+  }
+
+  .pub-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    padding-top: 0;
+    text-align: left;
+    white-space: normal;
   }
 }
 
@@ -1073,5 +1093,10 @@ a:hover {
   .pub-item {
     grid-template-columns: 1fr;
     gap: 0.25rem;
+  }
+
+  .pub-actions {
+    grid-column: 1;
+    margin-top: 0.35rem;
   }
 }
