@@ -34,47 +34,47 @@
   var regimeStates = {
     initial: {
       windowX: 20,
-      windowW: 88,
+      windowW: 85,
       nodes: [
-        { cx: 48, cy: 48 },
-        { cx: 74, cy: 34 },
-        { cx: 92, cy: 54 }
+        { cx: 44, cy: 44 },
+        { cx: 68, cy: 32 },
+        { cx: 88, cy: 50 }
       ],
       caption:
-        "Phase 1 (Stable Regime C1): Incoming observations follow an initial data distribution. An online model updates sample by sample while topological prototypes track the active region of the feature space."
+        "Stable phase: incoming observations follow an initial stationary distribution. An online model updates sample by sample while prototype nodes map the active region of the feature space."
     },
     abrupt: {
-      windowX: 108,
-      windowW: 86,
+      windowX: 105,
+      windowW: 85,
       nodes: [
-        { cx: 132, cy: 96 },
-        { cx: 156, cy: 84 },
-        { cx: 178, cy: 100 }
+        { cx: 128, cy: 96 },
+        { cx: 150, cy: 84 },
+        { cx: 172, cy: 100 }
       ],
       caption:
-        "Phase 2 (Abrupt Drift to C2): A sudden shock shifts the data-generating process. Drift monitors flag the rise in error, archive the C1 model with its prototype summary into concept history, and train a fresh learner on C2."
+        "Abrupt drift: a sudden external shock shifts the stream into a new operating regime at once. Drift monitors flag the error spike, archive the prior learner in concept history, and train a fresh model."
     },
     gradual: {
-      windowX: 194,
-      windowW: 78,
+      windowX: 190,
+      windowW: 85,
       nodes: [
-        { cx: 214, cy: 78 },
-        { cx: 236, cy: 62 },
-        { cx: 256, cy: 48 }
+        { cx: 212, cy: 80 },
+        { cx: 234, cy: 66 },
+        { cx: 256, cy: 72 }
       ],
       caption:
-        "Phase 3 (Gradual Drift): Two operating regimes overlap across a transition window, with observations from the incoming distribution progressively replacing the previous one."
+        "Gradual drift: the data-generating process transitions progressively into a third operating regime over an overlap window, with observations from the incoming distribution replacing the previous one."
     },
     recurrence: {
-      windowX: 272,
-      windowW: 88,
+      windowX: 275,
+      windowW: 85,
       nodes: [
-        { cx: 294, cy: 48 },
-        { cx: 318, cy: 35 },
-        { cx: 340, cy: 54 }
+        { cx: 298, cy: 44 },
+        { cx: 320, cy: 32 },
+        { cx: 342, cy: 50 }
       ],
       caption:
-        "Phase 4 (Recurring Regime C1*): When a prior regime returns, prototype matching recognizes the stored C1 distribution and restores its archived classifier directly instead of retraining from scratch."
+        "Recurring regime: when the stream returns to a previously observed operating state, prototype matching recognizes the stored distribution and restores its archived classifier directly instead of retraining from scratch."
     }
   };
 

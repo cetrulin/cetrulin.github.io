@@ -166,38 +166,39 @@
               <strong>Concept drift in non-stationary streams:</strong> in live telemetry or financial markets, the data distribution shifts across operating regimes over time. Select a phase below to inspect how an online learner and its prototype topology respond:
             </p>
             <div class="drift-controls" role="group" aria-label="Inspect stream regime phase">
-              <button class="regime-btn" type="button" data-regime="initial" aria-pressed="true">Regime C1</button>
+              <button class="regime-btn" type="button" data-regime="initial" aria-pressed="true">Stable</button>
               <button class="regime-btn" type="button" data-regime="abrupt" aria-pressed="false">Abrupt</button>
               <button class="regime-btn" type="button" data-regime="gradual" aria-pressed="false">Gradual</button>
-              <button class="regime-btn" type="button" data-regime="recurrence" aria-pressed="false">Recurrence</button>
+              <button class="regime-btn" type="button" data-regime="recurrence" aria-pressed="false">Recurring</button>
             </div>
             <div class="drift-canvas">
-              <svg class="drift-svg" viewBox="0 0 380 136" role="img" aria-label="Non-stationary data stream transitioning across an initial regime C1, an abrupt shift to C2, a gradual transition, and a recurring return to C1">
-                <line class="grid-line" x1="20" y1="44" x2="360" y2="44"/>
-                <line class="grid-line" x1="20" y1="90" x2="360" y2="90"/>
-                <rect id="drift-active-window" class="active-window" x="20" y="12" width="88" height="98" rx="3"/>
-                <line class="drift-marker" x1="108" y1="12" x2="108" y2="110"/>
-                <line class="drift-marker" x1="194" y1="12" x2="194" y2="110"/>
-                <line class="drift-marker" x1="272" y1="12" x2="272" y2="110"/>
+              <svg class="drift-svg" viewBox="0 0 380 136" role="img" aria-label="Non-stationary data stream transitioning across Regime 1, an abrupt shift to Regime 2, a gradual drift to Regime 3, and a recurring return to Regime 1">
+                <line class="grid-line" x1="20" y1="42" x2="360" y2="42"/>
+                <line class="grid-line" x1="20" y1="68" x2="360" y2="68"/>
+                <line class="grid-line" x1="20" y1="94" x2="360" y2="94"/>
+                <rect id="drift-active-window" class="active-window" x="20" y="12" width="85" height="98" rx="3"/>
+                <line class="drift-marker" x1="105" y1="12" x2="105" y2="110"/>
+                <line class="drift-marker" x1="190" y1="12" x2="190" y2="110"/>
+                <line class="drift-marker" x1="275" y1="12" x2="275" y2="110"/>
 
-                <path class="trace-secondary" d="M20 50 C48 36, 78 54, 108 44 L108 90 C138 102, 168 80, 194 92 C222 84, 246 56, 272 46 C302 34, 332 54, 360 42"/>
-                <path class="trace-primary" d="M20 46 C42 32, 66 56, 86 40 C96 34, 102 44, 108 43 L112 93 C132 104, 154 78, 174 96 C184 100, 190 88, 194 90 C212 86, 230 66, 248 54 C258 47, 266 50, 272 45 C292 32, 314 56, 336 38 C346 33, 352 43, 360 41"/>
+                <path class="trace-secondary" d="M20 46 C46 34, 76 50, 105 42 L105 92 C134 102, 162 84, 190 94 C218 88, 246 66, 275 68 L275 44 C304 34, 332 50, 360 40"/>
+                <path class="trace-primary" d="M20 43 C42 30, 64 52, 84 38 C94 34, 100 42, 105 41 L109 93 C130 104, 152 80, 172 98 C182 100, 186 90, 190 92 C210 88, 228 74, 248 66 C258 63, 268 70, 275 67 L279 44 C298 32, 318 52, 338 37 C348 33, 354 42, 360 40"/>
 
-                <line id="gng-e12" class="gng-edge" x1="48" y1="48" x2="74" y2="34"/>
-                <line id="gng-e23" class="gng-edge" x1="74" y1="34" x2="92" y2="54"/>
-                <line id="gng-e13" class="gng-edge" x1="48" y1="48" x2="92" y2="54"/>
-                <circle id="gng-n1" class="gng-node" cx="48" cy="48" r="4"/>
-                <circle id="gng-n2" class="gng-node" cx="74" cy="34" r="4"/>
-                <circle id="gng-n3" class="gng-node" cx="92" cy="54" r="4"/>
+                <line id="gng-e12" class="gng-edge" x1="44" y1="44" x2="68" y2="32"/>
+                <line id="gng-e23" class="gng-edge" x1="68" y1="32" x2="88" y2="50"/>
+                <line id="gng-e13" class="gng-edge" x1="44" y1="44" x2="88" y2="50"/>
+                <circle id="gng-n1" class="gng-node" cx="44" cy="44" r="4"/>
+                <circle id="gng-n2" class="gng-node" cx="68" cy="32" r="4"/>
+                <circle id="gng-n3" class="gng-node" cx="88" cy="50" r="4"/>
 
-                <text class="axis-label" x="26" y="128">C1</text>
-                <text class="axis-label" x="114" y="128">C2 abrupt</text>
-                <text class="axis-label" x="200" y="128">gradual</text>
-                <text class="axis-label" x="278" y="128">C1* reused</text>
+                <text class="axis-label" x="34" y="128">Regime 1</text>
+                <text class="axis-label" x="119" y="128">Regime 2</text>
+                <text class="axis-label" x="204" y="128">Regime 3</text>
+                <text class="axis-label" x="290" y="128">Regime 1</text>
               </svg>
             </div>
             <figcaption class="drift-caption" id="drift-caption">
-              Phase 1 (Stable Regime C1): Incoming observations follow an initial data distribution. An online model updates sample by sample while topological prototypes track the active region of the feature space.
+              Stable phase: incoming observations follow an initial stationary distribution. An online model updates sample by sample while prototype nodes map the active region of the feature space.
             </figcaption>
             <p class="webinar-note">
               Video lecture: <a href="https://www.youtube.com/watch?v=8fisjsQDeeA" rel="noopener noreferrer" target="_blank">Concept &amp; Model Drift Webinar (CeADAR, YouTube)</a>
@@ -275,7 +276,7 @@
               </h3>
               <div class="tag-cluster">
                 <span class="code-tag">v1.1.0</span>
-                <span class="meta-tag">Python &amp; R (rugarch)</span>
+                <span class="meta-tag">Python &amp; R</span>
                 <span class="meta-tag">Apache-2.0</span>
               </div>
             </div>
@@ -344,8 +345,8 @@
               </h3>
               <div class="tag-cluster">
                 <span class="code-tag">v0.6.4+</span>
-                <span class="meta-tag">R &amp; CRAN</span>
-                <span class="meta-tag">Eurofound</span>
+                <span class="meta-tag">R &amp; Shiny</span>
+                <span class="meta-tag">GPL-3 / BSD-3</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -366,9 +367,9 @@
                 <a href="https://github.com/icos-project/intelligence-module" rel="noopener noreferrer" target="_blank">icos-project/intelligence-module</a>
               </h3>
               <div class="tag-cluster">
-                <span class="meta-tag">Python API</span>
+                <span class="code-tag">v2.0.7</span>
+                <span class="meta-tag">Python</span>
                 <span class="meta-tag">Apache-2.0</span>
-                <span class="meta-tag">Edge-Cloud Continuum</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -389,8 +390,8 @@
                 <a href="https://github.com/cetrulin/Quant-Quote-Data-Preprocessing" rel="noopener noreferrer" target="_blank">cetrulin/Quant-Quote-Data-Preprocessing</a>
               </h3>
               <div class="tag-cluster">
+                <span class="code-tag">Archive</span>
                 <span class="meta-tag">Python</span>
-                <span class="meta-tag">Financial Streams</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -457,9 +458,8 @@
                 <a href="https://github.com/icos-project" rel="noopener noreferrer" target="_blank">ICOS (IoT to Cloud Operating System)</a>
               </h4>
               <div class="tag-cluster">
-                <span class="code-tag">Grant 101070177</span>
-                <span class="meta-tag">WP4 Lead</span>
-                <span class="meta-tag">Horizon Europe</span>
+                <span class="role-tag">WP4 Lead</span>
+                <span class="meta-tag">Horizon Europe (101070177)</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -481,9 +481,8 @@
                 <a href="https://o-cei.eu/" rel="noopener noreferrer" target="_blank">O-CEI (Open Cloud-Edge-IoT)</a>
               </h4>
               <div class="tag-cluster">
-                <span class="code-tag">Grant 101189589</span>
-                <span class="meta-tag">Task 3.5 Lead</span>
-                <span class="meta-tag">Horizon Europe</span>
+                <span class="role-tag">Task 3.5 Lead</span>
+                <span class="meta-tag">Horizon Europe (101189589)</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -505,9 +504,8 @@
                 <a href="https://manolo-project.eu/" rel="noopener noreferrer" target="_blank">MANOLO</a>
               </h4>
               <div class="tag-cluster">
-                <span class="code-tag">Grant 101135782</span>
-                <span class="meta-tag">Task Lead &amp; Advisor</span>
-                <span class="meta-tag">Horizon Europe</span>
+                <span class="role-tag">Task Lead &amp; Advisor</span>
+                <span class="meta-tag">Horizon Europe (101135782)</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -528,8 +526,8 @@
                 <a href="https://cordis.europa.eu/project/id/951771" rel="noopener noreferrer" target="_blank">EUH4D (EUHubs4Data)</a>
               </h4>
               <div class="tag-cluster">
-                <span class="code-tag">Grant 951771</span>
-                <span class="meta-tag">H2020 Federation</span>
+                <span class="role-tag">PoC &amp; Service Lead</span>
+                <span class="meta-tag">Horizon 2020 (951771)</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -553,9 +551,8 @@
                 <a href="https://www.dawnfarms.ie/https-perception/" rel="noopener noreferrer" target="_blank">PeRCEPTION</a>
               </h4>
               <div class="tag-cluster">
-                <span class="meta-tag">Co-Lead</span>
-                <span class="meta-tag">DTIF (€3M Consortium)</span>
-                <span class="meta-tag">AI Ireland Award 2023</span>
+                <span class="role-tag">Co-Lead</span>
+                <span class="meta-tag">Enterprise Ireland DTIF</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -575,9 +572,8 @@
                 <a href="https://ceadar.ie/project/computer-vision-on-invoices/" rel="noopener noreferrer" target="_blank">Invoice Vision</a>
               </h4>
               <div class="tag-cluster">
+                <span class="role-tag">Technical Lead &amp; Co-Inventor</span>
                 <span class="meta-tag">Enterprise Ireland IPP</span>
-                <span class="meta-tag">UCD Licensed IP</span>
-                <span class="meta-tag">AI Ireland Award 2023</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -596,8 +592,8 @@
                 <a href="https://consult.eirgrid.ie/en/system/files/consultation-outcomes-reports/2025-Annual-Innovation-Report.pdf" rel="noopener noreferrer" target="_blank">EirGrid (Irish TSO)</a>
               </h4>
               <div class="tag-cluster">
-                <span class="meta-tag">Irish TSO</span>
-                <span class="meta-tag">Local LLMs &amp; Grid Planning</span>
+                <span class="role-tag">Technical Lead</span>
+                <span class="meta-tag">Industry R&amp;D</span>
               </div>
             </div>
             <div class="repo-body-col">
@@ -616,8 +612,8 @@
                 <a href="https://doi.org/10.1016/j.renene.2022.04.032" rel="noopener noreferrer" target="_blank">FREMI</a>
               </h4>
               <div class="tag-cluster">
+                <span class="role-tag">Technical Lead</span>
                 <span class="meta-tag">SEAI Energy R&amp;D</span>
-                <span class="meta-tag">SSE Airtricity</span>
               </div>
             </div>
             <div class="repo-body-col">

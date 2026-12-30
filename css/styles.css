@@ -671,17 +671,26 @@ a:hover {
 }
 
 .code-tag,
+.role-tag,
 .meta-tag {
   display: inline-block;
-  padding: 0.14rem 0.48rem;
+  padding: 0.14rem 0.5rem;
   border-radius: 4px;
   font-size: 0.76rem;
-  line-height: 1.4;
+  line-height: 1.42;
   font-variant-numeric: tabular-nums;
 }
 
 .code-tag {
   font-family: var(--font-mono);
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+  border: 1px solid var(--rule);
+}
+
+.role-tag {
+  font-family: var(--font-sans);
+  font-weight: 500;
   background: var(--tag-bg);
   color: var(--tag-ink);
   border: 1px solid var(--rule);
