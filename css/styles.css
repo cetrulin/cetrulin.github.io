@@ -751,7 +751,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.38rem;
+  column-gap: 0.85rem;
   row-gap: 0.16rem;
   line-height: 1.45;
 }
@@ -760,13 +760,6 @@ a:hover {
 .role-tag,
 .meta-tag {
   font-variant-numeric: tabular-nums;
-}
-
-.tag-cluster > span:not(:last-child)::after {
-  content: "\00a0\00b7";
-  color: var(--rule-strong);
-  font-family: var(--font-sans);
-  font-weight: 400;
 }
 
 .code-tag {
