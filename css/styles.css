@@ -1036,6 +1036,47 @@ a:hover {
     margin-left: -0.75rem;
   }
 
+  .upstream-table,
+  .upstream-table tbody,
+  .upstream-table tr,
+  .upstream-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .upstream-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .upstream-table tbody tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .upstream-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .upstream-table td,
+  .upstream-table td + td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .upstream-table td:first-child {
+    margin-bottom: 0.28rem;
+    color: var(--ink-primary);
+  }
+
+  .upstream-table td:nth-child(2) {
+    margin-bottom: 0.42rem;
+    color: var(--ink-secondary);
+  }
+
   .pub-item {
     grid-template-columns: 1fr;
     gap: 0.25rem;
