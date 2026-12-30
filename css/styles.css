@@ -956,6 +956,7 @@ a:hover {
   padding: 0.95rem 0 0;
   color: var(--ink-muted);
   font-size: 0.87rem;
+  overflow-x: clip;
 }
 
 .footer-inner {
@@ -990,11 +991,11 @@ a:hover {
 
 .footer-waves {
   display: block;
-  width: 296px;
+  width: 352px;
   max-width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 
 .footer-credit {
@@ -1101,6 +1102,11 @@ a:hover {
 
   .footer-motif {
     order: 3;
+    width: 100%;
+  }
+
+  .footer-waves {
+    width: min(100%, 428px);
   }
 
   .pub-item {
@@ -1197,6 +1203,18 @@ a:hover {
   .pub-item {
     grid-template-columns: 1fr;
     gap: 0.25rem;
+  }
+
+  .footer-motif {
+    width: calc(100% + 2.5rem);
+    margin-inline: -1.25rem;
+  }
+
+  .footer-waves {
+    width: 100%;
+    max-width: 440px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
   }
 
   .pub-actions {
