@@ -954,7 +954,7 @@ a:hover {
 
 /* Footer */
 .site-footer {
-  padding: 1.35rem 0 0;
+  padding: 0.95rem 0 0;
   color: var(--ink-muted);
   font-size: 0.87rem;
 }
@@ -968,7 +968,7 @@ a:hover {
 
 .footer-copy {
   margin: 0;
-  padding-bottom: 1.95rem;
+  padding-bottom: 1.45rem;
 }
 
 .footer-motif {
@@ -977,13 +977,14 @@ a:hover {
   line-height: 0;
   color: var(--signature-ink);
   opacity: 0.9;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .footer-waves {
   display: block;
-  width: 214px;
+  width: 296px;
+  max-width: 100%;
   height: auto;
 }
 
@@ -992,7 +993,7 @@ a:hover {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 1.15rem;
-  padding-bottom: 1.95rem;
+  padding-bottom: 1.45rem;
 }
 
 /* Responsive */
