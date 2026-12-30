@@ -593,8 +593,14 @@ a:hover {
 .section-intro {
   margin: -0.55rem 0 1.75rem;
   color: var(--ink-secondary);
-  max-width: 58ch;
-  font-size: 0.97rem;
+  max-width: 62ch;
+  font-size: 0.96rem;
+}
+
+.mono-handle {
+  font-family: var(--font-mono);
+  font-size: 0.89em;
+  font-weight: 500;
 }
 
 .pillars-ledger {
@@ -681,7 +687,7 @@ a:hover {
 .repo-meta-col {
   display: flex;
   flex-direction: column;
-  gap: 0.48rem;
+  gap: 0.34rem;
 }
 
 .repo-title {
@@ -705,39 +711,43 @@ a:hover {
 .tag-cluster {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
+  align-items: baseline;
+  column-gap: 0.38rem;
+  row-gap: 0.16rem;
+  line-height: 1.45;
 }
 
 .code-tag,
 .role-tag,
 .meta-tag {
-  display: inline-block;
-  padding: 0.14rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.76rem;
-  line-height: 1.42;
   font-variant-numeric: tabular-nums;
+}
+
+.tag-cluster > span:not(:last-child)::after {
+  content: "\00a0\00b7";
+  color: var(--rule-strong);
+  font-family: var(--font-sans);
+  font-weight: 400;
 }
 
 .code-tag {
   font-family: var(--font-mono);
-  background: var(--tag-bg);
+  font-size: 0.79rem;
+  font-weight: 500;
   color: var(--tag-ink);
-  border: 1px solid var(--rule);
 }
 
 .role-tag {
   font-family: var(--font-sans);
-  font-weight: 500;
-  background: var(--tag-bg);
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--tag-ink);
-  border: 1px solid var(--rule);
 }
 
 .meta-tag {
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
-  border: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  color: var(--ink-muted);
 }
 
 .repo-body-col p {
@@ -808,22 +818,6 @@ a:hover {
   font-size: 0.84rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-/* Account Note Banner */
-.account-banner {
-  background: var(--bg-surface);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 1.15rem 1.35rem;
-  margin-bottom: 1.75rem;
-}
-
-.account-banner p {
-  margin: 0;
-  font-size: 0.93rem;
-  color: var(--ink-secondary);
-  max-width: 58ch;
 }
 
 /* Grouped Publications Bibliography */
