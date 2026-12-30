@@ -76,8 +76,9 @@
   --accent: #0e539a;
   --accent-hover: #093d74;
   --accent-subtle: #e5effa;
-  --lead-bg: #edf4fc;
-  --lead-border: #cfe0f2;
+  --lead-wash: linear-gradient(90deg, #f0f6fd 0%, #f6fafe 68%, rgba(250, 251, 253, 0) 100%);
+  --lead-mark-bg: #ddebfb;
+  --lead-mark-ink: #0d2744;
   --tag-bg: #eaf0f7;
   --tag-ink: #1e3a5c;
   --signature-ink: #12489c;
@@ -104,8 +105,9 @@
   --accent: #6eb3f7;
   --accent-hover: #96c8fa;
   --accent-subtle: #1b2f48;
-  --lead-bg: #15253a;
-  --lead-border: #253c59;
+  --lead-wash: linear-gradient(90deg, #132235 0%, #101d2d 68%, rgba(13, 21, 32, 0) 100%);
+  --lead-mark-bg: #1f3756;
+  --lead-mark-ink: #f2f7fd;
   --tag-bg: #1a2a3e;
   --tag-ink: #bdd6f2;
   --signature-ink: #74b9ff;
@@ -337,14 +339,22 @@ a:hover {
 .lead-copy {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  line-height: 1.66;
+  line-height: 1.68;
   color: var(--ink-primary);
-  background-color: var(--lead-bg);
-  border: 1px solid var(--lead-border);
-  border-radius: 6px;
-  padding: 0.85rem 1.05rem;
+  background: var(--lead-wash);
+  border-radius: 7px 0 0 7px;
+  padding: 0.8rem 0.9rem;
   max-width: 57ch;
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.05rem -0.9rem;
+}
+
+.lead-copy mark {
+  background-color: var(--lead-mark-bg);
+  color: var(--lead-mark-ink);
+  padding: 0.05em 0.28em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .secondary-copy {
@@ -997,6 +1007,11 @@ a:hover {
 
   .masthead {
     padding: 2.4rem 0 2.2rem;
+  }
+
+  .lead-copy {
+    padding: 0.75rem 0.75rem;
+    margin-left: -0.75rem;
   }
 
   .pub-item {
