@@ -632,7 +632,6 @@ a:hover {
 .section-intro {
   margin: -0.55rem 0 1.75rem;
   color: var(--ink-secondary);
-  max-width: 70ch;
   font-size: 0.96rem;
 }
 
