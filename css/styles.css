@@ -76,6 +76,8 @@
   --accent: #0e539a;
   --accent-hover: #093d74;
   --accent-subtle: #e5effa;
+  --lead-bg: #edf4fc;
+  --lead-border: #cfe0f2;
   --tag-bg: #eaf0f7;
   --tag-ink: #1e3a5c;
   --signature-ink: #12489c;
@@ -102,6 +104,8 @@
   --accent: #6eb3f7;
   --accent-hover: #96c8fa;
   --accent-subtle: #1b2f48;
+  --lead-bg: #15253a;
+  --lead-border: #253c59;
   --tag-bg: #1a2a3e;
   --tag-ink: #bdd6f2;
   --signature-ink: #74b9ff;
@@ -335,8 +339,12 @@ a:hover {
   font-size: 1.15rem;
   line-height: 1.66;
   color: var(--ink-primary);
-  max-width: 55ch;
-  margin: 0 0 1rem;
+  background-color: var(--lead-bg);
+  border: 1px solid var(--lead-border);
+  border-radius: 6px;
+  padding: 0.85rem 1.05rem;
+  max-width: 57ch;
+  margin: 0 0 1.1rem;
 }
 
 .secondary-copy {
@@ -381,6 +389,11 @@ a:hover {
   height: 15px;
   color: var(--accent);
   flex-shrink: 0;
+}
+
+.profile-links svg.ds-dog-icon {
+  width: 17px;
+  height: 17px;
 }
 
 /* Portrait & Stream Regime Figure */
